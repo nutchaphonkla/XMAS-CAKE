@@ -1,0 +1,1762 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>For Khun Cake — Christmas Resolution</title>
+  <meta name="description" content="Private Christmas Edition — จดหมายและคำสัญญาฉบับพิเศษสำหรับ Khun Cake" />
+  <meta name="theme-color" content="#070709" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="icon" type="image/jpeg" href="assets/seal-kc.jpg" />
+  <link rel="apple-touch-icon" href="assets/seal-kc.jpg" />
+
+  <!-- Open Graph for LINE / IG DM / iMessage Preview -->
+  <meta property="og:title" content="For Khun Cake — Christmas Resolution" />
+  <meta property="og:description" content="Private Edition • 25 XII — แตะเพื่อเปิดผนึกจดหมายฉบับพิเศษ" />
+  <meta property="og:image" content="assets/seal-kc.jpg" />
+  <meta property="og:type" content="website" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Noto+Sans+Thai:wght@200;300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #060608;
+      --bg-card: rgba(13, 13, 17, 0.72);
+      --gold-1: #f4e2b8;
+      --gold-2: #d6b274;
+      --gold-3: #9e7b44;
+      --silver: #d4d6dc;
+      --text-main: #f4f1ea;
+      --text-muted: rgba(244, 241, 234, 0.62);
+      --hairline: rgba(214, 178, 116, 0.24);
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-thai: 'Noto Sans Thai', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      min-height: 100dvh;
+      background-color: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: var(--font-thai);
+      overflow: hidden;
+      overscroll-behavior: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Ambient Luxury Background Layer */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 50% 20%, rgba(214, 178, 116, 0.08), transparent 58%),
+        linear-gradient(180deg, rgba(6, 6, 8, 0.36) 0%, rgba(6, 6, 8, 0.56) 55%, rgba(6, 6, 8, 0.82) 100%),
+        url('assets/bg.jpg') center center / cover no-repeat;
+      transform: scale(1.03);
+      animation: bgBreathe 18s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes bgBreathe {
+      0% { transform: scale(1.02); filter: brightness(0.95); }
+      100% { transform: scale(1.06); filter: brightness(1.04); }
+    }
+
+    #stardust {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* App Shell */
+    .app-shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 460px;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      padding-top: max(14px, env(safe-area-inset-top));
+      padding-bottom: max(16px, env(safe-area-inset-bottom));
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    /* Top Minimal HUD */
+    .hud-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      height: 40px;
+      flex-shrink: 0;
+      z-index: 10;
+    }
+
+    .progress-bars {
+      display: flex;
+      gap: 6px;
+      flex: 1;
+      max-width: 210px;
+    }
+
+    .p-bar {
+      height: 2px;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 2px;
+      overflow: hidden;
+      transition: background 0.4s ease;
+    }
+
+    .p-bar.done { background: var(--gold-2); }
+    .p-bar.active { background: var(--gold-1); box-shadow: 0 0 8px rgba(244, 226, 184, 0.65); }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(214, 178, 116, 0.25);
+      background: rgba(10, 10, 14, 0.55);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: var(--gold-1);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.active { border-color: var(--gold-1); background: rgba(214, 178, 116, 0.16); }
+
+    /* Stage Container */
+    .stages {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(20px) scale(0.985);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 8px 0;
+    }
+
+    .stage.active {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .eyebrow {
+      font-family: var(--font-serif);
+      font-size: 11px;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold-2);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-style: italic;
+      font-size: clamp(36px, 9.5vw, 48px);
+      line-height: 1.08;
+      text-align: center;
+      background: linear-gradient(135deg, #fff6df 0%, var(--gold-1) 42%, var(--gold-2) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 0.02em;
+    }
+
+    .thai-sub {
+      margin-top: 10px;
+      font-size: 13.5px;
+      font-weight: 300;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-align: center;
+    }
+
+    .hairline-divider {
+      width: 56px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-2), transparent);
+      margin: 18px auto;
+    }
+
+    /* STAGE 0: Wax Seal Cover */
+    .seal-wrapper {
+      position: relative;
+      width: 176px;
+      height: 176px;
+      margin: 34px auto 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .seal-ring-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+      pointer-events: none;
+    }
+
+    .seal-ring-bg {
+      fill: none;
+      stroke: rgba(214, 178, 116, 0.18);
+      stroke-width: 1.5;
+    }
+
+    .seal-ring-progress {
+      fill: none;
+      stroke: url(#goldGrad);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-dasharray: 515;
+      stroke-dashoffset: 515;
+      transition: stroke-dashoffset 0.05s linear;
+    }
+
+    .seal-disc {
+      width: 134px;
+      height: 134px;
+      border-radius: 50%;
+      overflow: hidden;
+      position: relative;
+      box-shadow:
+        0 14px 36px rgba(0, 0, 0, 0.78),
+        0 0 28px rgba(214, 178, 116, 0.24),
+        inset 0 0 0 1px rgba(244, 226, 184, 0.35);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+    }
+
+    .seal-disc img {
+      width: 122%;
+      height: 122%;
+      object-fit: cover;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .seal-wrapper.holding .seal-disc {
+      transform: scale(0.93);
+      box-shadow:
+        0 8px 24px rgba(0, 0, 0, 0.85),
+        0 0 42px rgba(244, 226, 184, 0.55);
+    }
+
+    .hold-hint {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.14em;
+      color: var(--gold-1);
+      opacity: 0.85;
+      animation: softPulse 2.4s ease-in-out infinite;
+      text-align: center;
+    }
+
+    @keyframes softPulse {
+      0%, 100% { opacity: 0.48; }
+      50% { opacity: 1; }
+    }
+
+    /* STAGE 1: Reflection Editorial */
+    .reflection-box {
+      width: 100%;
+      padding: 28px 22px;
+      border-radius: 22px;
+      background: var(--bg-card);
+      border: 1px solid var(--hairline);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .stagger-line {
+      font-size: 15.5px;
+      line-height: 1.95;
+      font-weight: 300;
+      color: var(--text-main);
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      margin-bottom: 10px;
+    }
+
+    .stagger-line.highlight {
+      color: var(--gold-1);
+      font-weight: 400;
+    }
+
+    .stage.active .stagger-line.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Luxury Buttons */
+    .btn-gold {
+      margin-top: 24px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 226, 184, 0.55);
+      background: linear-gradient(135deg, rgba(244, 226, 184, 0.95) 0%, rgba(203, 162, 96, 0.92) 100%);
+      color: #0b0a09;
+      font-family: var(--font-thai);
+      font-size: 13.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(214, 178, 116, 0.25);
+      transition: transform 0.2s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:active { transform: scale(0.96); }
+    .btn-gold:disabled { opacity: 0.35; cursor: not-allowed; box-shadow: none; }
+
+    .btn-glass {
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--hairline);
+      background: rgba(16, 16, 20, 0.65);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold-1);
+      font-family: var(--font-thai);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-glass:active { transform: scale(0.96); }
+
+    .btn-text {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: var(--font-thai);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      padding: 6px 10px;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* STAGE 2: Scratch-to-Reveal Resolutions */
+    .stage-scroll {
+      justify-content: flex-start;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding-top: 8px;
+      padding-bottom: 18px;
+    }
+
+    .scratch-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .scratch-card {
+      position: relative;
+      width: 100%;
+      min-height: 92px;
+      border-radius: 16px;
+      border: 1px solid var(--hairline);
+      background: rgba(14, 14, 18, 0.82);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      padding: 16px 18px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+    }
+
+    .scratch-num {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--gold-2);
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .scratch-content {
+      font-size: 13.8px;
+      line-height: 1.65;
+      font-weight: 300;
+      color: var(--text-main);
+    }
+
+    .scratch-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      transition: opacity 0.6s ease;
+    }
+
+    .scratch-card.revealed .scratch-canvas {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* STAGE 3: Midnight Vow Orb */
+    .orb-zone {
+      position: relative;
+      width: 224px;
+      height: 224px;
+      margin: 22px auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .orb-halo {
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 226, 184, 0.35) 0%, rgba(214, 178, 116, 0.08) 55%, transparent 72%);
+      transform: scale(0.9);
+      opacity: 0.55;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    .orb-img {
+      width: 210px;
+      height: 210px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      pointer-events: none;
+      transition: transform 0.25s ease, filter 0.25s ease;
+      animation: orbFloat 5s ease-in-out infinite alternate;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: scale(0.98) translateY(0px); filter: brightness(0.95); }
+      100% { transform: scale(1.03) translateY(-4px); filter: brightness(1.08); }
+    }
+
+    .orb-zone.charging .orb-img {
+      animation: none;
+      transform: scale(1.14);
+      filter: brightness(1.38);
+    }
+
+    .orb-pct {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      letter-spacing: 0.16em;
+      color: var(--gold-1);
+      margin-bottom: 6px;
+    }
+
+    /* STAGE 4: Finale Keepsake Card */
+    .keepsake-card {
+      width: 100%;
+      border-radius: 24px;
+      border: 1px solid rgba(214, 178, 116, 0.34);
+      background:
+        linear-gradient(165deg, rgba(20, 18, 22, 0.86) 0%, rgba(10, 10, 13, 0.92) 100%);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 20px 20px 22px;
+      text-align: center;
+      box-shadow:
+        0 26px 64px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(244, 226, 184, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .crest-img {
+      width: 74px;
+      height: 74px;
+      object-fit: contain;
+      mix-blend-mode: screen;
+      margin: 0 auto 4px;
+      display: block;
+      opacity: 0.94;
+    }
+
+    .keepsake-vows {
+      margin: 14px 0;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(214, 178, 116, 0.16);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .kv-item {
+      display: flex;
+      gap: 10px;
+      font-size: 12.6px;
+      line-height: 1.55;
+      color: rgba(244, 241, 234, 0.88);
+      font-weight: 300;
+    }
+
+    .kv-num {
+      font-family: var(--font-serif);
+      font-style: italic;
+      color: var(--gold-2);
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .keepsake-closing {
+      font-size: 13.5px;
+      line-height: 1.7;
+      color: var(--gold-1);
+      font-weight: 300;
+      margin-top: 8px;
+    }
+
+    .keepsake-sign {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-serif);
+      font-size: 12px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .mini-seal {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid rgba(244, 226, 184, 0.45);
+    }
+
+    .mini-seal img {
+      width: 122%;
+      height: 122%;
+      object-fit: cover;
+      transform: translate(-9%, -9%);
+    }
+
+    /* Share Buttons Block */
+    .share-stack {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .share-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-ig-story {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 226, 184, 0.65);
+      background: linear-gradient(135deg, #f5e5be 0%, #d4af6c 55%, #b68a47 100%);
+      color: #0b0a09;
+      font-family: var(--font-thai);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 10px 28px rgba(214, 178, 116, 0.3);
+      transition: transform 0.2s ease;
+    }
+
+    .btn-ig-story:active { transform: scale(0.97); }
+
+    /* Modals (IG Share Studio & Customize) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(3, 3, 5, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 460px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #0d0d11;
+      border-top-left-radius: 26px;
+      border-top-right-radius: 26px;
+      border-top: 1px solid rgba(214, 178, 116, 0.34);
+      padding: 18px 20px max(24px, env(safe-area-inset-bottom));
+      transform: translateY(32px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-backdrop.open .modal-sheet { transform: translateY(0); }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .modal-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-style: italic;
+      color: var(--gold-1);
+    }
+
+    .pill-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .pill-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(214, 178, 116, 0.25);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-family: var(--font-thai);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .pill-tab.active {
+      border-color: var(--gold-1);
+      background: rgba(214, 178, 116, 0.16);
+      color: var(--gold-1);
+    }
+
+    .preview-frame {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin: 8px 0 16px;
+    }
+
+    .preview-frame img {
+      max-height: 46dvh;
+      width: auto;
+      max-width: 100%;
+      border-radius: 18px;
+      border: 1px solid rgba(214, 178, 116, 0.35);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .ig-tip {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    /* Customize Form */
+    .form-group { margin-bottom: 12px; text-align: left; }
+    .form-group label {
+      display: block;
+      font-size: 11.5px;
+      color: var(--gold-2);
+      margin-bottom: 5px;
+      letter-spacing: 0.04em;
+    }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(214, 178, 116, 0.26);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text-main);
+      font-family: var(--font-thai);
+      font-size: 13px;
+      outline: none;
+    }
+    .form-group textarea { resize: vertical; min-height: 62px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: max(26px, env(safe-area-inset-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      z-index: 90;
+      background: rgba(18, 18, 22, 0.94);
+      border: 1px solid rgba(244, 226, 184, 0.4);
+      color: var(--gold-1);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.65);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* White-gold flash on orb complete */
+    .flash-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: radial-gradient(circle, rgba(255, 246, 220, 0.92), rgba(214, 178, 116, 0.45));
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
+    }
+    .flash-overlay.boom { opacity: 1; }
+  </style>
+</head>
+<body>
+  <div class="bg-layer"></div>
+  <canvas id="stardust"></canvas>
+  <div class="flash-overlay" id="flashOverlay"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD -->
+    <header class="hud-top">
+      <div class="progress-bars" id="progressBars">
+        <div class="p-bar active"></div>
+        <div class="p-bar"></div>
+        <div class="p-bar"></div>
+        <div class="p-bar"></div>
+        <div class="p-bar"></div>
+      </div>
+      <div class="hud-actions">
+        <button class="icon-btn" id="soundBtn" aria-label="เปิด/ปิดเสียงเพลงบรรยากาศ" title="เสียงบรรยากาศ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path id="soundWave" d="M15.54 8.46a5 5 0 0 1 0 7.07" opacity="0.35"></path>
+          </svg>
+        </button>
+        <button class="icon-btn" id="customizeBtn" aria-label="ปรับแต่งข้อความ" title="ปรับแต่งข้อความ">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="5" cy="12" r="1.4"></circle>
+            <circle cx="12" cy="12" r="1.4"></circle>
+            <circle cx="19" cy="12" r="1.4"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="stages">
+      <!-- STAGE 0: Sealed Cover -->
+      <section class="stage active" id="stage0">
+        <div class="eyebrow">PRIVATE CHRISTMAS EDITION • 25 XII</div>
+        <h1 class="serif-title" id="coverTitle">For Khun Cake</h1>
+        <p class="thai-sub" id="coverSub">จดหมายและคำสัญญาฉบับพิเศษสำหรับที่รัก</p>
+
+        <div class="seal-wrapper" id="sealBtn" role="button" aria-label="กดค้างเพื่อเปิดผนึก">
+          <svg class="seal-ring-svg" viewBox="0 0 176 176">
+            <defs>
+              <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fff4d6" />
+                <stop offset="50%" stop-color="#d6b274" />
+                <stop offset="100%" stop-color="#9e7b44" />
+              </linearGradient>
+            </defs>
+            <circle class="seal-ring-bg" cx="88" cy="88" r="82"></circle>
+            <circle class="seal-ring-progress" id="sealProgress" cx="88" cy="88" r="82"></circle>
+          </svg>
+          <div class="seal-disc">
+            <img src="assets/seal-kc.jpg" alt="KC Wax Seal" />
+          </div>
+        </div>
+
+        <p class="hold-hint">กดค้างที่ตราประทับ KC เพื่อเปิดผนึก</p>
+      </section>
+
+      <!-- STAGE 1: Reflection -->
+      <section class="stage" id="stage1">
+        <div class="eyebrow">CHAPTER I • THE REFLECTION</div>
+        <div class="reflection-box">
+          <p class="stagger-line highlight" id="refLine1">ขอบคุณนะ Khun Cake</p>
+          <p class="stagger-line" id="refLine2">ที่อยู่ข้างๆ กันมาตลอดทั้งปีนี้</p>
+          <p class="stagger-line" id="refLine3">ไม่ว่าจะเป็นวันที่เหนื่อย หรือวันที่ยิ้มได้กว้างที่สุด</p>
+          <p class="stagger-line highlight" id="refLine4">แค่มีที่รักอยู่ตรงนี้ ทุกอย่างก็มีความหมายขึ้นเสมอ</p>
+        </div>
+        <button class="btn-gold" onclick="goStage(2)">
+          <span>เปิดคำสัญญาถึงอ้วน</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+      </section>
+
+      <!-- STAGE 2: Scratch Resolutions -->
+      <section class="stage stage-scroll" id="stage2">
+        <div class="eyebrow">CHAPTER II • CHRISTMAS RESOLUTIONS</div>
+        <h2 class="serif-title" style="font-size: 32px;">Promises to You</h2>
+        <p class="thai-sub" style="margin-top: 4px;">ใช้นิ้วขูดแผ่นทองเบาๆ เพื่อเปิดคำสัญญาถึงอ้วน</p>
+
+        <div class="scratch-list" id="scratchList">
+          <div class="scratch-card" data-idx="0">
+            <div class="scratch-num">01</div>
+            <div class="scratch-content" id="resText0"></div>
+            <canvas class="scratch-canvas"></canvas>
+          </div>
+          <div class="scratch-card" data-idx="1">
+            <div class="scratch-num">02</div>
+            <div class="scratch-content" id="resText1"></div>
+            <canvas class="scratch-canvas"></canvas>
+          </div>
+          <div class="scratch-card" data-idx="2">
+            <div class="scratch-num">03</div>
+            <div class="scratch-content" id="resText2"></div>
+            <canvas class="scratch-canvas"></canvas>
+          </div>
+        </div>
+
+        <button class="btn-gold" id="toStage3Btn" disabled onclick="goStage(3)">
+          <span>ไปหน้าคำอธิษฐานเที่ยงคืน</span>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <button class="btn-text" id="revealAllBtn" style="margin-top: 8px;" onclick="revealAllScratch()">เปิดอ่านทั้งหมดเลย</button>
+      </section>
+
+      <!-- STAGE 3: Midnight Vow Orb -->
+      <section class="stage" id="stage3">
+        <div class="eyebrow">CHAPTER III • THE MIDNIGHT VOW</div>
+        <h2 class="serif-title" style="font-size: 34px;">Make a Wish</h2>
+        <p class="thai-sub">แตะค้างที่ดวงดาวเพื่อจุดแสงคำสัญญาของเรา</p>
+
+        <div class="orb-zone" id="orbZone" role="button" aria-label="กดค้างเพื่อจุดแสงดาว">
+          <div class="orb-halo" id="orbHalo"></div>
+          <img class="orb-img" src="assets/orb.jpg" alt="Celestial Starlight Orb" />
+        </div>
+
+        <div class="orb-pct" id="orbPct">0%</div>
+        <p class="hold-hint">กดค้างไว้จนแสงสว่างเต็มดวง</p>
+      </section>
+
+      <!-- STAGE 4: Finale Keepsake & Instagram Share -->
+      <section class="stage stage-scroll" id="stage4">
+        <div class="keepsake-card">
+          <img class="crest-img" src="assets/crest.jpg" alt="Winter Botanical Crest" />
+          <div class="eyebrow" style="margin-bottom: 4px;">MERRY CHRISTMAS • 25 XII</div>
+          <h2 class="serif-title" id="finalTitle" style="font-size: 34px;">For Khun Cake</h2>
+
+          <div class="keepsake-vows" id="finalVows"></div>
+
+          <p class="keepsake-closing" id="finalClosing"></p>
+
+          <div class="keepsake-sign">
+            <div class="mini-seal"><img src="assets/seal-kc.jpg" alt="KC" /></div>
+            <span id="finalSender">ALWAYS YOURS</span>
+          </div>
+        </div>
+
+        <div class="share-stack">
+          <button class="btn-ig-story" onclick="openShareStudio('story')">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>แชร์ลง IG Story (การ์ดสวยอวดเพื่อน)</span>
+          </button>
+
+          <div class="share-row">
+            <button class="btn-glass" onclick="openShareStudio('post')">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              </svg>
+              <span>แชร์ไป Instagram</span>
+            </button>
+            <button class="btn-glass" onclick="replayAll()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"></polyline>
+                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+              </svg>
+              <span>ดูใหม่อีกครั้ง</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- IG Share Studio Modal -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Instagram Share Studio</div>
+        <button class="icon-btn" onclick="closeModal('shareModal')" aria-label="ปิด">✕</button>
+      </div>
+
+      <div class="pill-tabs">
+        <button class="pill-tab active" id="tabStory" onclick="setShareFormat('story')">IG Story (9:16)</button>
+        <button class="pill-tab" id="tabPost" onclick="setShareFormat('post')">IG Post (4:5)</button>
+        <button class="pill-tab active" id="tabThemeNoir" onclick="setShareTheme('noir')">Noir Gold</button>
+        <button class="pill-tab" id="tabThemeStar" onclick="setShareTheme('star')">Starlight</button>
+      </div>
+
+      <div class="preview-frame">
+        <img id="sharePreviewImg" alt="Instagram Story Card Preview" />
+      </div>
+
+      <div class="share-stack" style="margin-top: 0;">
+        <button class="btn-ig-story" onclick="shareToInstagramNative()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
+          </svg>
+          <span>แชร์ไป Instagram / IG Story</span>
+        </button>
+
+        <div class="share-row">
+          <button class="btn-glass" onclick="downloadShareCard()">
+            <span>บันทึกรูปลงเครื่อง</span>
+          </button>
+          <button class="btn-glass" onclick="openInstagramApp()">
+            <span>เปิดแอป IG Story</span>
+          </button>
+        </div>
+      </div>
+
+      <p class="ig-tip">
+        บน iPhone กดปุ่ม <b>แชร์ไป Instagram / IG Story</b> แล้วเลือก <b>Instagram</b> ได้เลย<br />
+        หรือกด <b>บันทึกรูปลงเครื่อง</b> แล้วกด <b>เปิดแอป IG Story</b> เพื่อโพสต์อวดได้ทันที
+      </p>
+    </div>
+  </div>
+
+  <!-- Customize Edition Modal -->
+  <div class="modal-backdrop" id="customModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div class="modal-title">Customize Edition</div>
+        <button class="icon-btn" onclick="closeModal('customModal')" aria-label="ปิด">✕</button>
+      </div>
+
+      <div class="form-group">
+        <label>ชื่อบนหน้าปก (เช่น Khun Cake)</label>
+        <input type="text" id="inName" />
+      </div>
+      <div class="form-group">
+        <label>คำสัญญาข้อที่ 1</label>
+        <textarea id="inR1"></textarea>
+      </div>
+      <div class="form-group">
+        <label>คำสัญญาข้อที่ 2</label>
+        <textarea id="inR2"></textarea>
+      </div>
+      <div class="form-group">
+        <label>คำสัญญาข้อที่ 3</label>
+        <textarea id="inR3"></textarea>
+      </div>
+      <div class="form-group">
+        <label>ข้อความปิดท้ายถึงที่รัก</label>
+        <textarea id="inClosing"></textarea>
+      </div>
+      <div class="form-group">
+        <label>ลงชื่อผู้ส่ง (ด้านล่างการ์ด & IG Story)</label>
+        <input type="text" id="inSender" />
+      </div>
+
+      <div class="share-stack">
+        <button class="btn-ig-story" onclick="saveAndCopyEdition()">บันทึก & คัดลอกลิงก์ส่งให้แฟน</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ================= DEFAULT EDITION DATA ================= */
+    const DEFAULT_DATA = {
+      name: "Khun Cake",
+      resolutions: [
+        "จะใจเย็น รับฟัง และดูแลหัวใจของอ้วนให้ดีที่สุดในทุกๆ วัน",
+        "จะพาที่รักไปกินของอร่อย พาไปเที่ยว และเก็บความทรงจำดีๆ ด้วยกันอีกเยอะๆ",
+        "ไม่ว่าปีหน้าจะเจอเรื่องยากแค่ไหน จะจับมือ Khun Cake ไว้ไม่ปล่อยแน่นอน"
+      ],
+      closing: "ไม่ว่าปีหน้าจะเป็นยังไง ขอบคุณที่เป็นความสุขของเค้าเสมอนะที่รัก",
+      sender: "ALWAYS YOURS • 25 XII"
+    };
+
+    let state = loadEditionFromHash();
+    let currentStage = 0;
+    let revealedCount = 0;
+    let revealedFlags = [false, false, false];
+    let shareFormat = 'story'; // 'story' (1080x1920) | 'post' (1080x1350)
+    let shareTheme = 'noir';   // 'noir' | 'star'
+    let lastCardBlob = null;
+    let lastCardDataUrl = null;
+
+    /* Preload assets for Canvas IG Story Generator */
+    const imgAssets = { bg: new Image(), seal: new Image(), orb: new Image(), crest: new Image() };
+    imgAssets.bg.src = 'assets/bg.jpg';
+    imgAssets.seal.src = 'assets/seal-kc.jpg';
+    imgAssets.orb.src = 'assets/orb.jpg';
+    imgAssets.crest.src = 'assets/crest.jpg';
+
+    function loadEditionFromHash() {
+      try {
+        if (location.hash.startsWith('#edition=')) {
+          const b64 = location.hash.replace('#edition=', '');
+          const json = decodeURIComponent(escape(atob(b64)));
+          const parsed = JSON.parse(json);
+          return {
+            name: parsed.name || DEFAULT_DATA.name,
+            resolutions: Array.isArray(parsed.resolutions) && parsed.resolutions.length === 3
+              ? parsed.resolutions : DEFAULT_DATA.resolutions,
+            closing: parsed.closing || DEFAULT_DATA.closing,
+            sender: parsed.sender || DEFAULT_DATA.sender
+          };
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function applyStateToDOM() {
+      document.title = `For ${state.name} — Christmas Resolution`;
+      document.getElementById('coverTitle').textContent = `For ${state.name}`;
+      document.getElementById('finalTitle').textContent = `For ${state.name}`;
+      document.getElementById('refLine1').textContent = `ขอบคุณนะ ${state.name}`;
+      state.resolutions.forEach((txt, i) => {
+        document.getElementById(`resText${i}`).textContent = txt;
+      });
+      document.getElementById('finalClosing').textContent = `“${state.closing}”`;
+      document.getElementById('finalSender').textContent = state.sender;
+
+      const fv = document.getElementById('finalVows');
+      fv.innerHTML = state.resolutions.map((txt, i) => `
+        <div class="kv-item">
+          <span class="kv-num">0${i + 1}</span>
+          <span>${escapeHtml(txt)}</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+    }
+
+    /* ================= AMBIENT WEB AUDIO ================= */
+    let audioCtx = null;
+    let soundEnabled = false;
+    let padGain = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playChime(freq = 528, dur = 1.4, vol = 0.08) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.exponentialRampToValueAtTime(vol, now + 0.05);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + dur);
+      } catch (e) {}
+    }
+
+    document.getElementById('soundBtn').addEventListener('click', () => {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('soundBtn');
+      const wave = document.getElementById('soundWave');
+      btn.classList.toggle('active', soundEnabled);
+      wave.setAttribute('opacity', soundEnabled ? '1' : '0.35');
+      if (soundEnabled) {
+        initAudio();
+        playChime(523.25, 1.2, 0.07);
+        setTimeout(() => playChime(659.25, 1.4, 0.06), 140);
+        showToast('เปิดเสียงบรรยากาศแล้ว');
+      } else {
+        showToast('ปิดเสียงแล้ว');
+      }
+    });
+
+    /* ================= STARDUST PARTICLE CANVAS ================= */
+    const dustCanvas = document.getElementById('stardust');
+    const dustCtx = dustCanvas.getContext('2d');
+    let dustSpeedBoost = 1;
+    let particles = [];
+
+    function resizeDust() {
+      dustCanvas.width = window.innerWidth;
+      dustCanvas.height = window.innerHeight;
+      particles = Array.from({ length: 48 }, () => ({
+        x: Math.random() * dustCanvas.width,
+        y: Math.random() * dustCanvas.height,
+        r: Math.random() * 1.7 + 0.5,
+        vy: -(Math.random() * 0.35 + 0.12),
+        vx: (Math.random() - 0.5) * 0.16,
+        alpha: Math.random() * 0.55 + 0.18
+      }));
+    }
+
+    function animateDust() {
+      dustCtx.clearRect(0, 0, dustCanvas.width, dustCanvas.height);
+      for (const p of particles) {
+        p.y += p.vy * dustSpeedBoost;
+        p.x += p.vx;
+        if (p.y < -8) { p.y = dustCanvas.height + 8; p.x = Math.random() * dustCanvas.width; }
+        if (p.x < -8) p.x = dustCanvas.width + 8;
+        if (p.x > dustCanvas.width + 8) p.x = -8;
+        dustCtx.beginPath();
+        dustCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        dustCtx.fillStyle = `rgba(244, 226, 184, ${p.alpha})`;
+        dustCtx.fill();
+      }
+      requestAnimationFrame(animateDust);
+    }
+    window.addEventListener('resize', resizeDust);
+    resizeDust();
+    animateDust();
+
+    /* ================= STAGE NAVIGATION ================= */
+    function goStage(idx) {
+      document.querySelectorAll('.stage').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      document.querySelectorAll('.p-bar').forEach((bar, i) => {
+        bar.classList.toggle('done', i < idx);
+        bar.classList.toggle('active', i === idx);
+      });
+      currentStage = idx;
+
+      if (idx === 1) {
+        const lines = document.querySelectorAll('#stage1 .stagger-line');
+        lines.forEach(l => l.classList.remove('show'));
+        lines.forEach((l, i) => setTimeout(() => l.classList.add('show'), 260 + i * 520));
+      }
+      if (idx === 2) {
+        setTimeout(initAllScratchCanvases, 120);
+      }
+      if (idx === 4) {
+        playChime(523.25, 1.8, 0.08);
+        setTimeout(() => playChime(783.99, 2.0, 0.07), 160);
+      }
+    }
+
+    function replayAll() {
+      revealedFlags = [false, false, false];
+      revealedCount = 0;
+      document.getElementById('toStage3Btn').disabled = true;
+      document.getElementById('revealAllBtn').style.display = 'inline-block';
+      document.querySelectorAll('.scratch-card').forEach(c => c.classList.remove('revealed'));
+      resetOrb();
+      goStage(0);
+    }
+
+    /* ================= STAGE 0: HOLD WAX SEAL ================= */
+    const sealBtn = document.getElementById('sealBtn');
+    const sealProg = document.getElementById('sealProgress');
+    let sealTimer = null;
+    let sealStart = 0;
+    const SEAL_HOLD_MS = 1050;
+
+    function startSealHold(e) {
+      e.preventDefault();
+      if (currentStage !== 0) return;
+      sealBtn.classList.add('holding');
+      sealStart = performance.now();
+      playChime(392, 0.8, 0.05);
+      cancelAnimationFrame(sealTimer);
+
+      function tick(now) {
+        const pct = Math.min(1, (now - sealStart) / SEAL_HOLD_MS);
+        sealProg.style.strokeDashoffset = 515 * (1 - pct);
+        if (pct >= 1) {
+          sealBtn.classList.remove('holding');
+          playChime(659.25, 1.4, 0.08);
+          setTimeout(() => goStage(1), 180);
+          return;
+        }
+        sealTimer = requestAnimationFrame(tick);
+      }
+      sealTimer = requestAnimationFrame(tick);
+    }
+
+    function stopSealHold() {
+      cancelAnimationFrame(sealTimer);
+      sealBtn.classList.remove('holding');
+      sealProg.style.strokeDashoffset = 515;
+    }
+
+    sealBtn.addEventListener('pointerdown', startSealHold);
+    sealBtn.addEventListener('pointerup', stopSealHold);
+    sealBtn.addEventListener('pointerleave', stopSealHold);
+    sealBtn.addEventListener('pointercancel', stopSealHold);
+
+    /* ================= STAGE 2: GOLD-FOIL SCRATCH CARDS ================= */
+    function initAllScratchCanvases() {
+      document.querySelectorAll('.scratch-card').forEach((card, idx) => {
+        if (revealedFlags[idx]) return;
+        const canvas = card.querySelector('.scratch-canvas');
+        const rect = card.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = rect.width * dpr;
+        canvas.height = rect.height * dpr;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+
+        // Luxury champagne-gold foil texture
+        const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+        grad.addColorStop(0, '#c7a467');
+        grad.addColorStop(0.35, '#eed9ac');
+        grad.addColorStop(0.65, '#b89152');
+        grad.addColorStop(1, '#dfc288');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, rect.width, rect.height);
+
+        // Subtle shimmer text
+        ctx.fillStyle = 'rgba(18, 14, 8, 0.62)';
+        ctx.font = '500 12px "Noto Sans Thai", sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(`✦  ขูดเพื่อเปิดคำสัญญาข้อที่ 0${idx + 1}  ✦`, rect.width / 2, rect.height / 2);
+
+        let scratching = false;
+        let strokes = 0;
+
+        function scratchAt(clientX, clientY) {
+          const r = canvas.getBoundingClientRect();
+          const x = clientX - r.left;
+          const y = clientY - r.top;
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.beginPath();
+          ctx.arc(x, y, 24, 0, Math.PI * 2);
+          ctx.fill();
+          strokes++;
+          if (strokes > 14 && !revealedFlags[idx]) {
+            markRevealed(card, idx);
+          }
+        }
+
+        canvas.onpointerdown = (e) => {
+          scratching = true;
+          canvas.setPointerCapture(e.pointerId);
+          scratchAt(e.clientX, e.clientY);
+        };
+        canvas.onpointermove = (e) => {
+          if (!scratching) return;
+          scratchAt(e.clientX, e.clientY);
+        };
+        canvas.onpointerup = () => { scratching = false; };
+      });
+    }
+
+    function markRevealed(card, idx) {
+      if (revealedFlags[idx]) return;
+      revealedFlags[idx] = true;
+      revealedCount++;
+      card.classList.add('revealed');
+      playChime(523.25 + idx * 80, 1.0, 0.06);
+      if (revealedCount >= 3) {
+        document.getElementById('toStage3Btn').disabled = false;
+        document.getElementById('revealAllBtn').style.display = 'none';
+      }
+    }
+
+    function revealAllScratch() {
+      document.querySelectorAll('.scratch-card').forEach((card, idx) => markRevealed(card, idx));
+    }
+
+    /* ================= STAGE 3: MIDNIGHT VOW ORB ================= */
+    const orbZone = document.getElementById('orbZone');
+    const orbPctEl = document.getElementById('orbPct');
+    const orbHalo = document.getElementById('orbHalo');
+    let orbProgress = 0;
+    let orbRaf = null;
+    let orbHolding = false;
+
+    function resetOrb() {
+      orbProgress = 0;
+      orbHolding = false;
+      dustSpeedBoost = 1;
+      orbPctEl.textContent = '0%';
+      orbZone.classList.remove('charging');
+      orbHalo.style.transform = 'scale(0.9)';
+      orbHalo.style.opacity = '0.55';
+    }
+
+    function updateOrb() {
+      if (orbHolding) {
+        orbProgress = Math.min(100, orbProgress + 1.45);
+        dustSpeedBoost = 1 + (orbProgress / 100) * 7;
+      } else {
+        orbProgress = Math.max(0, orbProgress - 2.2);
+        dustSpeedBoost = 1 + (orbProgress / 100) * 3;
+      }
+
+      orbPctEl.textContent = `${Math.round(orbProgress)}%`;
+      orbHalo.style.transform = `scale(${0.9 + (orbProgress / 100) * 0.55})`;
+      orbHalo.style.opacity = `${0.55 + (orbProgress / 100) * 0.45}`;
+
+      if (orbProgress >= 100) {
+        orbHolding = false;
+        dustSpeedBoost = 1;
+        const flash = document.getElementById('flashOverlay');
+        flash.classList.add('boom');
+        playChime(880, 1.8, 0.08);
+        setTimeout(() => {
+          goStage(4);
+          flash.classList.remove('boom');
+        }, 420);
+        return;
+      }
+
+      if (orbHolding || orbProgress > 0) {
+        orbRaf = requestAnimationFrame(updateOrb);
+      }
+    }
+
+    orbZone.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      if (currentStage !== 3) return;
+      orbHolding = true;
+      orbZone.classList.add('charging');
+      playChime(440, 1.0, 0.05);
+      cancelAnimationFrame(orbRaf);
+      orbRaf = requestAnimationFrame(updateOrb);
+    });
+
+    function releaseOrb() {
+      orbHolding = false;
+      orbZone.classList.remove('charging');
+    }
+    orbZone.addEventListener('pointerup', releaseOrb);
+    orbZone.addEventListener('pointerleave', releaseOrb);
+    orbZone.addEventListener('pointercancel', releaseOrb);
+
+    /* ================= IG STORY & POST CANVAS GENERATOR ================= */
+    function openShareStudio(mode) {
+      shareFormat = mode;
+      updateStudioTabs();
+      openModal('shareModal');
+      renderShareCard();
+    }
+
+    function setShareFormat(fmt) {
+      shareFormat = fmt;
+      updateStudioTabs();
+      renderShareCard();
+    }
+
+    function setShareTheme(theme) {
+      shareTheme = theme;
+      updateStudioTabs();
+      renderShareCard();
+    }
+
+    function updateStudioTabs() {
+      document.getElementById('tabStory').classList.toggle('active', shareFormat === 'story');
+      document.getElementById('tabPost').classList.toggle('active', shareFormat === 'post');
+      document.getElementById('tabThemeNoir').classList.toggle('active', shareTheme === 'noir');
+      document.getElementById('tabThemeStar').classList.toggle('active', shareTheme === 'star');
+    }
+
+    function wrapThaiText(ctx, text, maxWidth) {
+      // Uses Intl.Segmenter for clean Thai word wrapping when supported
+      let segments;
+      if (typeof Intl !== 'undefined' && Intl.Segmenter) {
+        const seg = new Intl.Segmenter('th', { granularity: 'word' });
+        segments = Array.from(seg.segment(text), s => s.segment);
+      } else {
+        segments = text.split('');
+      }
+      const lines = [];
+      let line = '';
+      for (const word of segments) {
+        const test = line + word;
+        if (ctx.measureText(test).width > maxWidth && line.length > 0) {
+          lines.push(line.trim());
+          line = word;
+        } else {
+          line = test;
+        }
+      }
+      if (line.trim()) lines.push(line.trim());
+      return lines;
+    }
+
+    function drawRoundedRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    async function renderShareCard() {
+      await document.fonts.ready;
+      const isStory = shareFormat === 'story';
+      const W = 1080;
+      const H = isStory ? 1920 : 1350;
+
+      const c = document.createElement('canvas');
+      c.width = W;
+      c.height = H;
+      const ctx = c.getContext('2d');
+
+      // 1. Background obsidian velvet
+      ctx.fillStyle = '#060608';
+      ctx.fillRect(0, 0, W, H);
+      if (imgAssets.bg.complete && imgAssets.bg.naturalWidth) {
+        const scale = Math.max(W / imgAssets.bg.naturalWidth, H / imgAssets.bg.naturalHeight);
+        const bw = imgAssets.bg.naturalWidth * scale;
+        const bh = imgAssets.bg.naturalHeight * scale;
+        ctx.drawImage(imgAssets.bg, (W - bw) / 2, (H - bh) / 2, bw, bh);
+      }
+
+      // Soft dark vignette for editorial legibility
+      const vig = ctx.createLinearGradient(0, 0, 0, H);
+      vig.addColorStop(0, 'rgba(6,6,8,0.42)');
+      vig.addColorStop(0.5, 'rgba(6,6,8,0.58)');
+      vig.addColorStop(1, 'rgba(6,6,8,0.82)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, W, H);
+
+      // Optional Starlight Orb glow in 'star' theme
+      if (shareTheme === 'star' && imgAssets.orb.complete && imgAssets.orb.naturalWidth) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        ctx.globalAlpha = 0.55;
+        const orbSize = isStory ? 760 : 620;
+        ctx.drawImage(imgAssets.orb, (W - orbSize) / 2, isStory ? 110 : -30, orbSize, orbSize);
+        ctx.restore();
+      }
+
+      // 2. Luxury Editorial Double Border Frame (safe-zone aware for IG Story!)
+      const padX = 68;
+      const padTop = isStory ? 170 : 72;
+      const padBot = isStory ? 190 : 72;
+      const frameW = W - padX * 2;
+      const frameH = H - padTop - padBot;
+
+      ctx.strokeStyle = 'rgba(214, 178, 116, 0.34)';
+      ctx.lineWidth = 2;
+      drawRoundedRect(ctx, padX, padTop, frameW, frameH, 42);
+      ctx.stroke();
+
+      ctx.strokeStyle = 'rgba(244, 226, 184, 0.14)';
+      ctx.lineWidth = 1;
+      drawRoundedRect(ctx, padX + 14, padTop + 14, frameW - 28, frameH - 28, 32);
+      ctx.stroke();
+
+      // 3. Botanical Crest at Top (blended cleanly with screen)
+      let y = padTop + (isStory ? 56 : 30);
+      if (imgAssets.crest.complete && imgAssets.crest.naturalWidth) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'screen';
+        const crestSize = isStory ? 210 : 152;
+        ctx.drawImage(imgAssets.crest, (W - crestSize) / 2, y, crestSize, crestSize);
+        ctx.restore();
+        y += crestSize + (isStory ? 18 : 10);
+      }
+
+      // 4. Eyebrow & Title
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#d6b274';
+      ctx.font = '500 22px "Cormorant Garamond", serif';
+      ctx.fillText('C H R I S T M A S   R E S O L U T I O N   •   2 5   X I I', W / 2, y);
+      y += isStory ? 92 : 76;
+
+      const titleGrad = ctx.createLinearGradient(W * 0.25, y - 60, W * 0.75, y + 10);
+      titleGrad.addColorStop(0, '#fff7e2');
+      titleGrad.addColorStop(0.5, '#f4e2b8');
+      titleGrad.addColorStop(1, '#c9a15d');
+      ctx.fillStyle = titleGrad;
+      ctx.font = `italic 500 ${isStory ? 96 : 82}px "Cormorant Garamond", serif`;
+      ctx.fillText(`For ${state.name}`, W / 2, y);
+      y += isStory ? 44 : 36;
+
+      ctx.fillStyle = 'rgba(244, 241, 234, 0.65)';
+      ctx.font = '300 26px "Noto Sans Thai", sans-serif';
+      ctx.fillText('คำสัญญาฉบับพิเศษสำหรับที่รัก', W / 2, y);
+      y += isStory ? 48 : 34;
+
+      // Gold hairline divider
+      const lineGrad = ctx.createLinearGradient(W / 2 - 140, 0, W / 2 + 140, 0);
+      lineGrad.addColorStop(0, 'rgba(214,178,116,0)');
+      lineGrad.addColorStop(0.5, 'rgba(244,226,184,0.8)');
+      lineGrad.addColorStop(1, 'rgba(214,178,116,0)');
+      ctx.fillStyle = lineGrad;
+      ctx.fillRect(W / 2 - 140, y, 280, 2);
+      y += isStory ? 54 : 36;
+
+      // 5. Frosted Glass Resolutions Card
+      const boxX = padX + 52;
+      const boxW = frameW - 104;
+      const fontSize = isStory ? 31 : 27;
+      const lineH = isStory ? 50 : 42;
+      ctx.font = `300 ${fontSize}px "Noto Sans Thai", sans-serif`;
+
+      const wrappedItems = state.resolutions.map(txt => wrapThaiText(ctx, txt, boxW - 135));
+      const totalLines = wrappedItems.reduce((acc, arr) => acc + arr.length, 0);
+      const itemGap = isStory ? 34 : 22;
+      const boxPadY = isStory ? 44 : 30;
+      const boxH = boxPadY * 2 + totalLines * lineH + itemGap * 2;
+
+      ctx.fillStyle = 'rgba(12, 12, 16, 0.72)';
+      drawRoundedRect(ctx, boxX, y, boxW, boxH, 28);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(214, 178, 116, 0.28)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      let cy = y + boxPadY + fontSize;
+      wrappedItems.forEach((lines, idx) => {
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#d6b274';
+        ctx.font = `italic 500 ${isStory ? 36 : 32}px "Cormorant Garamond", serif`;
+        ctx.fillText(`0${idx + 1}`, boxX + 38, cy);
+
+        ctx.fillStyle = '#f4f1ea';
+        ctx.font = `300 ${fontSize}px "Noto Sans Thai", sans-serif`;
+        lines.forEach((ln, li) => {
+          ctx.fillText(ln, boxX + 102, cy + li * lineH);
+        });
+        cy += lines.length * lineH + itemGap;
+      });
+
+      y += boxH + (isStory ? 64 : 38);
+
+      // 6. Closing Romantic Quote
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#f4e2b8';
+      ctx.font = `300 ${isStory ? 30 : 26}px "Noto Sans Thai", sans-serif`;
+      const closingLines = wrapThaiText(ctx, `“${state.closing}”`, frameW - 140);
+      closingLines.forEach((ln, i) => {
+        ctx.fillText(ln, W / 2, y + i * (isStory ? 46 : 38));
+      });
+
+      // 7. Bottom Embossed KC Wax Seal & Signature
+      const sealR = isStory ? 66 : 52;
+      const sealY = padTop + frameH - (isStory ? 128 : 96);
+      if (imgAssets.seal.complete && imgAssets.seal.naturalWidth) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(W / 2, sealY, sealR, 0, Math.PI * 2);
+        ctx.closePath();
+        ctx.clip();
+        const s = sealR * 2.42;
+        ctx.drawImage(imgAssets.seal, W / 2 - s / 2, sealY - s / 2, s, s);
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(W / 2, sealY, sealR + 4, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(244, 226, 184, 0.52)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = 'rgba(244, 241, 234, 0.62)';
+      ctx.font = '400 20px "Cormorant Garamond", serif';
+      ctx.fillText(state.sender.toUpperCase(), W / 2, padTop + frameH - (isStory ? 30 : 22));
+
+      lastCardDataUrl = c.toDataURL('image/png');
+      document.getElementById('sharePreviewImg').src = lastCardDataUrl;
+
+      c.toBlob(blob => { lastCardBlob = blob; }, 'image/png');
+    }
+
+    async function shareToInstagramNative() {
+      if (!lastCardBlob) await renderShareCard();
+      const filename = shareFormat === 'story' ? 'KhunCake-Christmas-IG-Story.png' : 'KhunCake-Christmas-IG-Post.png';
+      const file = new File([lastCardBlob], filename, { type: 'image/png' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: `For ${state.name} — Christmas Resolution`,
+            text: `Merry Christmas ${state.name} ✨`
+          });
+          showToast('เปิดหน้าต่างแชร์เรียบร้อย');
+          return;
+        } catch (err) {
+          if (err.name === 'AbortError') return;
+        }
+      }
+      // Fallback for desktop browsers
+      downloadShareCard();
+      showToast('บันทึกรูปแล้ว พร้อมอัปลง IG Story ได้เลย');
+    }
+
+    function downloadShareCard() {
+      if (!lastCardDataUrl) return;
+      const a = document.createElement('a');
+      a.href = lastCardDataUrl;
+      a.download = shareFormat === 'story' ? 'KhunCake-Christmas-IG-Story.png' : 'KhunCake-Christmas-IG-Post.png';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('บันทึกรูปลงเครื่องแล้ว ✨');
+    }
+
+    function openInstagramApp() {
+      // Saves image first if user hasn't yet, then attempts iOS Instagram Story deep link
+      downloadShareCard();
+      setTimeout(() => {
+        window.location.href = 'instagram-stories://share';
+      }, 350);
+    }
+
+    /* ================= CUSTOMIZE & MODAL HELPERS ================= */
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    document.getElementById('customizeBtn').addEventListener('click', () => {
+      document.getElementById('inName').value = state.name;
+      document.getElementById('inR1').value = state.resolutions[0];
+      document.getElementById('inR2').value = state.resolutions[1];
+      document.getElementById('inR3').value = state.resolutions[2];
+      document.getElementById('inClosing').value = state.closing;
+      document.getElementById('inSender').value = state.sender;
+      openModal('customModal');
+    });
+
+    function saveAndCopyEdition() {
+      state = {
+        name: document.getElementById('inName').value.trim() || DEFAULT_DATA.name,
+        resolutions: [
+          document.getElementById('inR1').value.trim() || DEFAULT_DATA.resolutions[0],
+          document.getElementById('inR2').value.trim() || DEFAULT_DATA.resolutions[1],
+          document.getElementById('inR3').value.trim() || DEFAULT_DATA.resolutions[2]
+        ],
+        closing: document.getElementById('inClosing').value.trim() || DEFAULT_DATA.closing,
+        sender: document.getElementById('inSender').value.trim() || DEFAULT_DATA.sender
+      };
+      applyStateToDOM();
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      const shareUrl = `${location.origin}${location.pathname}#edition=${encoded}`;
+      history.replaceState(null, '', `#edition=${encoded}`);
+
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(shareUrl).catch(() => {});
+      }
+      closeModal('customModal');
+      showToast('บันทึกและคัดลอกลิงก์แล้ว ✨');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._tm);
+      t._tm = setTimeout(() => t.classList.remove('show'), 2600);
+    }
+
+    // Close modal when tapping backdrop
+    document.querySelectorAll('.modal-backdrop').forEach(el => {
+      el.addEventListener('click', (e) => { if (e.target === el) el.classList.remove('open'); });
+    });
+
+    // Boot
+    applyStateToDOM();
+  </script>
+</body>
+</html>
